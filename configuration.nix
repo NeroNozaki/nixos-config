@@ -13,7 +13,7 @@ in
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
-      # ~/.config/nixos/configuration.nix
+      ./compat.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -62,7 +62,7 @@ in
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  # services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -93,16 +93,17 @@ in
   users.users."nero" = {
     isNormalUser = true;
     description = "NeroNozaki";
-    extraGroups = [ 
+    shell = pkgs.fish;
+    extraGroups = [
       "networkmanager"
-      "wheel" 
+      "wheel"
       "input"
       "uinput"
     ];
-    packages = with pkgs; [
-      kdePackages.kate
-      #  thunderbird
-    ];
+    # packages = with pkgs; [
+    #   kdePackages.kate
+    #   #  thunderbird
+    # ];
   };
 
   # Allow unfree packages
@@ -115,6 +116,9 @@ in
   };
 
   programs.luciole.enable = true;
+
+  # Use fish as the default login shell.
+  programs.fish.enable = true;
 
   # Power profile
   services.power-profiles-daemon.enable = true;

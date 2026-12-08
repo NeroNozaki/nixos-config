@@ -17,19 +17,32 @@ in
     #     };
     # };
 
-    xdg.configFile = lib.genAttrs entries (name: {
-        source = create_symlink "${dotfiles}/config/${name}";
-        recursive = false;
-    });
-
-    home.file = {
-        ".gitconfig".source = create_symlink "${dotfiles}/.gitconfig";
-    };
-
     home.packages = with pkgs; [
         nil
         nodejs
         nerd-fonts.recursive-mono
         nerd-fonts.lilex
+        gh
     ];
+
+    xdg.configFile = lib.genAttrs entries (name: {
+        source = create_symlink "${dotfiles}/config/${name}";
+        recursive = false;
+    });
+
+    home.file =
+        {
+            ".gitconfig".source = create_symlink "${dotfiles}/.gitconfig";
+            ".face".source = create_symlink "${dotfiles}/.face";
+            ".bashrc".source = create_symlink "${dotfiles}/.bashrc";
+        }
+
+        //
+
+        builtins.listToAttrs (map (script: {
+            name = ".local/bin/${script}";
+            value = {
+                source = /. + "${dotfiles}/universal-scripts/${script}";
+            };
+        }) universal_scripts);
 }
