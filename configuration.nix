@@ -129,6 +129,7 @@ in
   # XKB path
   environment.sessionVariables = {
     XKB_CONFIG_ROOT = "${pkgs.xkeyboard_config}/etc/X11/xkb";
+    EDITOR = "nvim";
   };
 
   # List packages installed in system profile.
