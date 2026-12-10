@@ -62,7 +62,7 @@ in
 
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
-  # services.desktopManager.plasma6.enable = true;
+  services.desktopManager.plasma6.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -120,6 +120,8 @@ in
   # Use fish as the default login shell.
   programs.fish.enable = true;
 
+  programs.nix-ld.enable = true;
+
   # Power profile
   services.power-profiles-daemon.enable = true;
   services.upower.enable = true;
@@ -144,7 +146,6 @@ in
     hyprlauncher
     fish
     emacs-pgtk
-    tuios
     rofi
     opencode
     vesktop
