@@ -61,8 +61,12 @@ in
   services.xserver.enable = false;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm.enable = true;
-  services.desktopManager.plasma6.enable = true;
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+  # services.desktopManager.plasma6.enable = true;
+  services.displayManager.defaultSession = "hyprland";
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -154,7 +158,6 @@ in
     gpu-screen-recorder
     gpu-screen-recorder-ui
     gpu-screen-recorder-notification
-    spotifast
 
     # graphical configuration applications
     hypridle

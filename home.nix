@@ -22,7 +22,15 @@ in
         nodejs
         nerd-fonts.recursive-mono
         nerd-fonts.lilex
+        nerd-fonts.symbols-only
         gh
+        inputs.helium.packages.${system}.default
+        nh
+        rom
+        nvd
+        localsend
+        spotifast
+        zapfast
     ];
 
     xdg.configFile = lib.genAttrs entries (name: {
