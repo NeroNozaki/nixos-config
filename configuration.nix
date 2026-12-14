@@ -38,6 +38,7 @@ in
 
   services.gvfs.enable = true;
 
+
   # Set your time zone.
   time.timeZone = "America/Bahia";
 
@@ -92,6 +93,8 @@ in
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
+  services.gnome.gnome-keyring.enable = true;
+
   hardware.uinput.enable = true;
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users."nero" = {
@@ -113,7 +116,7 @@ in
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
-  # Enable hyprland and waybar
+  # Enable hyprland
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -133,7 +136,8 @@ in
   # XKB path
   environment.sessionVariables = {
     XKB_CONFIG_ROOT = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-    EDITOR = "nvim";
+    EDITOR = "emacs";
+    GTK_USE_PORTAL = "1";
   };
 
   # List packages installed in system profile.
@@ -153,8 +157,6 @@ in
     emacs-pgtk
     rofi
     opencode
-    vesktop
-    localsend
     gpu-screen-recorder
     gpu-screen-recorder-ui
     gpu-screen-recorder-notification
@@ -184,6 +186,7 @@ in
     jq
     libnotify
     libinput
+    libsecret
 
     # development packages
     zig
@@ -266,11 +269,11 @@ in
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
+  networking.firewall = {
+    enable = true;
+    allowedUDPPorts = [ 5353 ];
+    allowedTCPPorts = [];
+  };
 
   # Copy the NixOS configuration file and link it from the resulting system
   # (/run/current-system/configuration.nix). This is useful in case you

@@ -10,7 +10,7 @@ in
 {
     # home.username = "nero";
     # home.homeDirectory = "/home/nero";
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
     # programs.fish = {
     #     shellAliases = {
     #         btw = "echo I use nixos, btw";
@@ -31,6 +31,13 @@ in
         localsend
         spotifast
         zapfast
+        vesktop
+
+        # random bullshit
+        cowsay
+        cmatrix
+        asciiquarium-transparent
+        cava
     ];
 
     xdg.configFile = lib.genAttrs entries (name: {

@@ -4,6 +4,7 @@ let
   # Fonts live in the dotfiles repo and are exposed through the standard
   # Unix font locations below.
   fonts = "/home/nero/.dotfiles/.fonts";
+  icons = "/home/nero/.dotfiles/icons";
 
   # Standard Unix paths assumed by the shared dotfiles.  On non-NixOS
   # systems these exist natively; NixOS gets this compatibility layer.
@@ -22,6 +23,7 @@ let
 
     "/home/nero/.fonts" = fonts;
     "/home/nero/.local/share/fonts" = fonts;
+    "/home/nero/.local/share/icons" = icons;
   };
 
   mkLinks = lib.concatStrings (lib.mapAttrsToList
