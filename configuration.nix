@@ -4,12 +4,7 @@
 
 { config, inputs, pkgs, ... }:
 
-let
-  unstable = import inputs.nixpkgs-unstable {
-    inherit (pkgs) system;
-  };
-in
-  {
+{
   imports =
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
@@ -136,86 +131,20 @@ in
   # XKB path
   environment.sessionVariables = {
     XKB_CONFIG_ROOT = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-    EDITOR = "emacs";
     GTK_USE_PORTAL = "1";
   };
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
+  # User-facing applications, CLI tools and dev packages live in home.nix (home.packages).
 
   environment.systemPackages = with pkgs; [
-    vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-
-    # applications
-    neovim
-    librewolf
-    ghostty
-    tmux
-    starship
-    hyprlauncher
-    fish
-    emacs-pgtk
-    rofi
-    opencode
-    gpu-screen-recorder
-    gpu-screen-recorder-ui
-    gpu-screen-recorder-notification
-
-    # graphical configuration applications
-    hypridle
-    hyprlock
-    hyprpaper
-    hyprpolkitagent
-    hyprsunset
-
-    noctalia
-
-    # command line utilities
-    wget
-    curl
-    git
-    fastfetch
-    tree
-    ripgrep
-    fd
-    unzip
-    fzf
-    zoxide
-    coreutils
-    tealdeer
-    jq
-    libnotify
-    libinput
-    libsecret
-
-    # development packages
-    zig
-    zls
-    python3
-    basedpyright
-    lua-language-server
-    stylua
-    tree-sitter
-    stdenv.cc
-    gnumake
-    ffmpeg
-
-    # system control utilites
-    gammastep
-    brightnessctl
-    pwvucontrol
-    dunst
-    wl-clipboard
-    playerctl
-    flameshot
-    rofi
-    btop
+    # session / portal integration
     xdg-desktop-portal-hyprland
-    unstable.kanata
-    networkmanagerapplet
 
-    # random stuff
+    # fonts and cursors (system-wide)
     font-awesome
+    bibata-cursors
   ];
 
   fileSystems."/mnt/HD" = {
@@ -271,8 +200,8 @@ in
 
   networking.firewall = {
     enable = true;
-    allowedUDPPorts = [ 5353 ];
-    allowedTCPPorts = [];
+    allowedUDPPorts = [ 5353 53317 ];
+    allowedTCPPorts = [ 53317 ];
   };
 
   # Copy the NixOS configuration file and link it from the resulting system
