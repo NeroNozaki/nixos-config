@@ -1,24 +1,12 @@
-{ config, pkgs, lib, inputs, ... }:
+{ pkgs, inputs, ... }:
 
 let
-    dotfiles = "${config.home.homeDirectory}/.dotfiles";
-    entries = builtins.attrNames (builtins.readDir (/. + "${dotfiles}/config"));
-    create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
-
-    universal_scripts = builtins.attrNames (builtins.readDir (/. + "${dotfiles}/universal-scripts"));
-
     system = pkgs.stdenv.hostPlatform.system;
     unstable = import inputs.nixpkgs-unstable {
         inherit system;
     };
 in
 {
-    home.stateVersion = "26.11";
-
-    home.sessionVariables = {
-        EDITOR = "emacs";
-    };
-
     home.packages = with pkgs; [
         # applications
         vim
@@ -48,7 +36,7 @@ in
         hyprpaper
         hyprpolkitagent
         hyprsunset
-        noctalia
+        unstable.noctalia
 
         # command line utilities
         wget
@@ -68,6 +56,9 @@ in
         nvd
         gh
 
+        # libraries
+        libnotify
+
         # development packages
         zig
         zls
@@ -81,6 +72,7 @@ in
         ffmpeg
         nil
         nodejs
+        luau-lsp
 
         # system control utilities
         gammastep
@@ -105,25 +97,4 @@ in
         asciiquarium-transparent
         cava
     ];
-
-    xdg.configFile = lib.genAttrs entries (name: {
-        source = create_symlink "${dotfiles}/config/${name}";
-        recursive = false;
-    });
-
-    home.file =
-        {
-            ".gitconfig".source = create_symlink "${dotfiles}/.gitconfig";
-            ".face".source = create_symlink "${dotfiles}/.face";
-            ".bashrc".source = create_symlink "${dotfiles}/.bashrc";
-        }
-
-        //
-
-        builtins.listToAttrs (map (script: {
-            name = ".local/bin/${script}";
-            value = {
-                source = /. + "${dotfiles}/universal-scripts/${script}";
-            };
-        }) universal_scripts);
 }

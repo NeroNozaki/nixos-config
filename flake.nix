@@ -32,7 +32,7 @@
             extraSpecialArgs = {inherit inputs;};
             useGlobalPkgs = true;
             useUserPackages = true;
-            users.nero = import ./home.nix;
+            users.nero = import ./home/home.nix;
             backupFileExtension = "backup";
           };
         }
