@@ -11,6 +11,7 @@ in
 {
     imports = [
         ./packages.nix
+        ./services.nix
     ];
 
     home.stateVersion = "26.11";

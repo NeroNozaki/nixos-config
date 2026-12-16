@@ -9,6 +9,7 @@
       url = "github:AlvaroParker/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    qylock.url = "github:Darkkal44/qylock";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -25,8 +26,9 @@
       specialArgs = {inherit inputs;};
       modules = [
         ./configuration.nix
-        inputs.luciole.nixosModules.default
+        # inputs.luciole.nixosModules.default
         inputs.home-manager.nixosModules.default
+        inputs.qylock.nixosModules.default
         {
           home-manager = {
             extraSpecialArgs = {inherit inputs;};
@@ -34,6 +36,13 @@
             useUserPackages = true;
             users.nero = import ./home/home.nix;
             backupFileExtension = "backup";
+          };
+
+          programs.qylock = {
+            enable = true;
+            theme = "dog-samurai";
+
+            quickshell.enable = false;
           };
         }
       ];

@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       /etc/nixos/hardware-configuration.nix
       ./compat.nix
+      ./modules
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -33,7 +34,6 @@
 
   services.gvfs.enable = true;
 
-
   # Set your time zone.
   time.timeZone = "America/Bahia";
 
@@ -55,14 +55,6 @@
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
   services.xserver.enable = false;
-
-  # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
-  };
-  # services.desktopManager.plasma6.enable = true;
-  services.displayManager.defaultSession = "hyprland";
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -110,19 +102,6 @@
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
-  # Enable hyprland
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
-  programs.luciole.enable = true;
-
-  # Use fish as the default login shell.
-  programs.fish.enable = true;
-
-  programs.nix-ld.enable = true;
 
   # Power profile
   services.power-profiles-daemon.enable = true;
@@ -184,6 +163,14 @@
 
     "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
   };
+
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+    ];
+  };
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

@@ -19,9 +19,7 @@ in
         emacs-pgtk
         rofi
         opencode
-        gpu-screen-recorder
-        gpu-screen-recorder-ui
-        gpu-screen-recorder-notification
+        unstable.luciole
         inputs.helium.packages.${system}.default
         localsend
         spotifast
@@ -29,6 +27,7 @@ in
         vesktop
         steam
         vlc
+        kdePackages.okular
 
         # graphical configuration applications
         hypridle
@@ -85,6 +84,7 @@ in
         btop
         unstable.kanata
         networkmanagerapplet
+        dex
 
         # fonts
         nerd-fonts.recursive-mono
