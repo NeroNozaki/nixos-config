@@ -1,6 +1,12 @@
+{ ... }:
+
 {
-    imports = [
-        ./display-manager.nix
-        ./programs.nix
-    ];
+  imports = [
+    ./base.nix
+    ./hardware.nix
+    ./desktop.nix
+    ./services.nix
+    ./packages.nix
+    ./compat.nix
+  ];
 }

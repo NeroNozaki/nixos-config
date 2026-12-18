@@ -10,41 +10,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     qylock.url = "github:Darkkal44/qylock";
+    stylix.url = "github:danth/stylix";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
-    # use "nixos", or your hostname as the name of the configuration
-    # it's a better practice than "default" shown in the video
-    nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+  outputs = { nixpkgs, ... }@inputs: {
+    nixosConfigurations.snowflake = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
-      specialArgs = {inherit inputs;};
+      specialArgs = { inherit inputs; };
       modules = [
-        ./configuration.nix
-        # inputs.luciole.nixosModules.default
+        ./hosts/snowflake
         inputs.home-manager.nixosModules.default
         inputs.qylock.nixosModules.default
-        {
-          home-manager = {
-            extraSpecialArgs = {inherit inputs;};
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.nero = import ./home/home.nix;
-            backupFileExtension = "backup";
-          };
-
-          programs.qylock = {
-            enable = true;
-            theme = "dog-samurai";
-
-            quickshell.enable = false;
-          };
-        }
+        inputs.stylix.nixosModules.stylix
       ];
     };
   };

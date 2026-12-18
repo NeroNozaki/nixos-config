@@ -19,7 +19,7 @@ let
     "/usr/share/icons" = "/run/current-system/sw/share/icons";
     "/usr/share/bash-completion" = "${pkgs.bash-completion}/share/bash-completion";
     "/usr/share/fonts" = fonts;
-    "usr/share/hypr"   = "/run/current-system/sw/share/hypr";
+    "/usr/share/hypr"   = "/run/current-system/sw/share/hypr";
 
     "/home/nero/.fonts" = fonts;
     "/home/nero/.local/share/fonts" = fonts;
