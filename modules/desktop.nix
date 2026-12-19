@@ -52,6 +52,7 @@
   environment.sessionVariables = {
     XKB_CONFIG_ROOT = "${pkgs.xkeyboard_config}/etc/X11/xkb";
     GTK_USE_PORTAL = "1";
+    PIPEWIRE_CONFIG_DIR = "${pkgs.pipewire}/share/pipewire";
   };
 
   # xdg-mime settings.
